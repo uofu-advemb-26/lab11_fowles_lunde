@@ -1,0 +1,5 @@
+/home/akacherry/repos/lab11_fowles_lunde/build/pioasm-install/pioasm/pioasm
+/home/akacherry/repos/lab11_fowles_lunde/build/pioasm-install/pioasm/pioasmTargets.cmake
+/home/akacherry/repos/lab11_fowles_lunde/build/pioasm-install/pioasm/pioasmTargets-release.cmake
+/home/akacherry/repos/lab11_fowles_lunde/build/pioasm-install/pioasm/pioasmConfig.cmake
+/home/akacherry/repos/lab11_fowles_lunde/build/pioasm-install/pioasm/pioasmConfigVersion.cmake
