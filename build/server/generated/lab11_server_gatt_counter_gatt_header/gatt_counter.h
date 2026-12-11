@@ -1,10 +1,10 @@
 
 // clang-format off
-// /home/akacherry/repos/lab11_fowles_lunde/build/server/generated/lab11_server_gatt_counter_gatt_header/gatt_counter.h generated from /home/akacherry/repos/lab11_fowles_lunde/include/gatt_counter.gatt for BTstack
+// /home/coolguypro1001/Development/C/Embedded/advemb-26/lab11_fowles_lunde/build/server/generated/lab11_server_gatt_counter_gatt_header/gatt_counter.h generated from /home/coolguypro1001/Development/C/Embedded/advemb-26/lab11_fowles_lunde/include/gatt_counter.gatt for BTstack
 // it needs to be regenerated when the .gatt file is updated. 
 
-// To generate /home/akacherry/repos/lab11_fowles_lunde/build/server/generated/lab11_server_gatt_counter_gatt_header/gatt_counter.h:
-// /home/akacherry/repos/pico-tools/pico-sdk/lib/btstack/tool/compile_gatt.py /home/akacherry/repos/lab11_fowles_lunde/include/gatt_counter.gatt /home/akacherry/repos/lab11_fowles_lunde/build/server/generated/lab11_server_gatt_counter_gatt_header/gatt_counter.h
+// To generate /home/coolguypro1001/Development/C/Embedded/advemb-26/lab11_fowles_lunde/build/server/generated/lab11_server_gatt_counter_gatt_header/gatt_counter.h:
+// /home/coolguypro1001/pico-sdk/lib/btstack/tool/compile_gatt.py /home/coolguypro1001/Development/C/Embedded/advemb-26/lab11_fowles_lunde/include/gatt_counter.gatt /home/coolguypro1001/Development/C/Embedded/advemb-26/lab11_fowles_lunde/build/server/generated/lab11_server_gatt_counter_gatt_header/gatt_counter.h
 
 // att db format version 1
 
@@ -53,7 +53,7 @@ static const uint8_t profile_data[] =
     0x0d, 0x00, 0x02, 0x00, 0x09, 0x00, 0x03, 0x28, 0x02, 0x0a, 0x00, 0x2a, 0x2b, 
     // 0x000a VALUE CHARACTERISTIC-GATT_DATABASE_HASH - READ -''
     // READ_ANYBODY
-    0x18, 0x00, 0x02, 0x00, 0x0a, 0x00, 0x2a, 0x2b, 0x62, 0x7b, 0x0b, 0x7e, 0x9a, 0xd3, 0xc4, 0x9d, 0xb4, 0x84, 0x65, 0x8d, 0xaf, 0xb9, 0xbb, 0x71, 
+    0x18, 0x00, 0x02, 0x00, 0x0a, 0x00, 0x2a, 0x2b, 0x21, 0x61, 0xf8, 0x88, 0x53, 0x5a, 0xcc, 0xff, 0x42, 0x83, 0x2b, 0xfc, 0x56, 0x43, 0xfd, 0x18, 
     // Counter Service
     // 0x000b PRIMARY_SERVICE-0000FF10-0000-1000-8000-00805F9B34FB
     0x18, 0x00, 0x02, 0x00, 0x0b, 0x00, 0x00, 0x28, 0xfb, 0x34, 0x9b, 0x5f, 0x80, 0x00, 0x00, 0x80, 0x00, 0x10, 0x00, 0x00, 0x10, 0xff, 0x00, 0x00, 
@@ -66,9 +66,17 @@ static const uint8_t profile_data[] =
     // 0x000e CLIENT_CHARACTERISTIC_CONFIGURATION
     // READ_ANYBODY, WRITE_ANYBODY
     0x0a, 0x00, 0x0e, 0x01, 0x0e, 0x00, 0x02, 0x29, 0x00, 0x00, 
+    // Temperature Service
+    // 0x000f PRIMARY_SERVICE-ORG_BLUETOOTH_SERVICE_DEVICE_INFORMATION
+    0x0a, 0x00, 0x02, 0x00, 0x0f, 0x00, 0x00, 0x28, 0x0a, 0x18, 
+    // 0x0010 CHARACTERISTIC-ORG_BLUETOOTH_CHARACTERISTIC_TEMPERATURE - READ | DYNAMIC
+    0x0d, 0x00, 0x02, 0x00, 0x10, 0x00, 0x03, 0x28, 0x02, 0x11, 0x00, 0x6e, 0x2a, 
+    // 0x0011 VALUE CHARACTERISTIC-ORG_BLUETOOTH_CHARACTERISTIC_TEMPERATURE - READ | DYNAMIC
+    // READ_ANYBODY
+    0x08, 0x00, 0x02, 0x01, 0x11, 0x00, 0x6e, 0x2a, 
     // END
     0x00, 0x00, 
-}; // total size 122 bytes 
+}; // total size 145 bytes 
 
 
 //
@@ -90,6 +98,10 @@ static const uint8_t profile_data[] =
 #define ATT_SERVICE_0000FF10_0000_1000_8000_00805F9B34FB_END_HANDLE 0x000e
 #define ATT_SERVICE_0000FF10_0000_1000_8000_00805F9B34FB_01_START_HANDLE 0x000b
 #define ATT_SERVICE_0000FF10_0000_1000_8000_00805F9B34FB_01_END_HANDLE 0x000e
+#define ATT_SERVICE_ORG_BLUETOOTH_SERVICE_DEVICE_INFORMATION_START_HANDLE 0x000f
+#define ATT_SERVICE_ORG_BLUETOOTH_SERVICE_DEVICE_INFORMATION_END_HANDLE 0x0011
+#define ATT_SERVICE_ORG_BLUETOOTH_SERVICE_DEVICE_INFORMATION_01_START_HANDLE 0x000f
+#define ATT_SERVICE_ORG_BLUETOOTH_SERVICE_DEVICE_INFORMATION_01_END_HANDLE 0x0011
 
 //
 // list mapping between characteristics and handles
@@ -100,3 +112,4 @@ static const uint8_t profile_data[] =
 #define ATT_CHARACTERISTIC_GATT_DATABASE_HASH_01_VALUE_HANDLE 0x000a
 #define ATT_CHARACTERISTIC_0000FF11_0000_1000_8000_00805F9B34FB_01_VALUE_HANDLE 0x000d
 #define ATT_CHARACTERISTIC_0000FF11_0000_1000_8000_00805F9B34FB_01_CLIENT_CONFIGURATION_HANDLE 0x000e
+#define ATT_CHARACTERISTIC_ORG_BLUETOOTH_CHARACTERISTIC_TEMPERATURE_01_VALUE_HANDLE 0x0011
