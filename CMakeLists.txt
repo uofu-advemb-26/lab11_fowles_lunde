@@ -7,9 +7,10 @@ endif()
 set(sdkVersion 2.0.0)
 set(toolchainVersion 13_2_Rel1)
 set(picotoolVersion 2.0.0)
-if(EXISTS ${USERHOME}/.pico-sdk/cmake/pico-vscode.cmake)
-    include(${USERHOME}/.pico-sdk/cmake/pico-vscode.cmake)
-elseif(DEFINED ENV{PICO_SDK_PATH})
+
+#if(EXISTS ${USERHOME}/.pico-sdk/cmake/pico-vscode.cmake)
+#    include(${USERHOME}/.pico-sdk/cmake/pico-vscode.cmake)
+if(DEFINED ENV{PICO_SDK_PATH})
     set(PICO_SDK_PATH $ENV{PICO_SDK_PATH})
 else()
     set(PICO_SDK_PATH lib/pico-sdk)
@@ -34,6 +35,7 @@ set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 set(PICO_BOARD pico_w CACHE STRING "Board type")
 
 # This imports the Pico SDK (must be included before the project)
+message(STATUS "${PICO_SDK_PATH}")
 include(${PICO_SDK_PATH}/pico_sdk_init.cmake)
 
 # This imports the library configuration for FreeRTOS
