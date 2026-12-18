@@ -51,7 +51,9 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include <FreeRTOS.h>
 #include <semphr.h>
+#include <task.h>
 
 #include "gatt_counter.h"
 #include "btstack.h"
@@ -80,7 +82,7 @@
 
 static SemaphoreHandle_t temp;
 static float reported_temp;
-static TaskHandle_t temp_task
+static TaskHandle_t temp_task;
 
 static int  le_notification_enabled;
 static btstack_timer_source_t heartbeat;
@@ -233,10 +235,12 @@ static uint16_t att_read_callback(hci_con_handle_t connection_handle, uint16_t a
         return att_read_callback_handle_blob((const uint8_t *)counter_string, counter_string_len, offset, buffer, buffer_size);
     }
     else if (att_handle == ATT_CHARACTERISTIC_ORG_BLUETOOTH_CHARACTERISTIC_TEMPERATURE_01_VALUE_HANDLE){
-        printf("Measured temperature: %0.2f\n", temp_measurement);
-        xSemaphoreTake(temp);
-        data = (uint16_t)(reported_temp*100);
-        xSemaphoreGive(temp);
+        uint16_t data = 0;
+        if (xSemaphoreTake(temp, 10)) {
+            printf("Measured temperature: %0.2f\n", reported_temp);
+            data = (uint16_t)(reported_temp*100);
+            xSemaphoreGive(temp);
+        }
         
         return att_read_callback_handle_little_endian_16(data, offset, buffer, buffer_size);
     }
@@ -246,12 +250,13 @@ static uint16_t att_read_callback(hci_con_handle_t connection_handle, uint16_t a
 
 static void temperature_task(__unused void *args)
 {
-
-    if (xSemaphoreTake(temp, 10)) {
-        reported_temp = temperature_poll()
-        xSemaphoreGive(temp);
-        }
-        vTaskDelay(200);
+    while (1) {
+        if (xSemaphoreTake(temp, 10)) {
+            reported_temp = temperature_poll();
+            xSemaphoreGive(temp);
+            }
+            vTaskDelay(200);
+    }
 }
 
 
@@ -291,9 +296,8 @@ int btstack_main(void)
     temperature_setup();
     temp = xSemaphoreCreateMutex();
     xSemaphoreGive(temp);
-    xTaskCreate(temperature_task, "temp_thread", 1024, NULL, TEMP_TASK_PRIOIRTY, &temp_task)
+    xTaskCreate(temperature_task, "temp_thread", 1024, NULL, TEMP_TASK_PRIORITY, &temp_task);
 
-    vTaskStartScheduler();
     // turn on!
 	hci_power_control(HCI_POWER_ON);
 
