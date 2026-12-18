@@ -1,0 +1,5 @@
+/home/coolguypro1001/Development/C/Embedded/advemb-26/lab11_fowles_lunde/build/pioasm-install/pioasm/pioasm
+/home/coolguypro1001/Development/C/Embedded/advemb-26/lab11_fowles_lunde/build/pioasm-install/pioasm/pioasmTargets.cmake
+/home/coolguypro1001/Development/C/Embedded/advemb-26/lab11_fowles_lunde/build/pioasm-install/pioasm/pioasmTargets-release.cmake
+/home/coolguypro1001/Development/C/Embedded/advemb-26/lab11_fowles_lunde/build/pioasm-install/pioasm/pioasmConfig.cmake
+/home/coolguypro1001/Development/C/Embedded/advemb-26/lab11_fowles_lunde/build/pioasm-install/pioasm/pioasmConfigVersion.cmake

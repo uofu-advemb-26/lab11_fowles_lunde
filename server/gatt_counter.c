@@ -51,12 +51,20 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include <FreeRTOS.h>
+#include <semphr.h>
+#include <task.h>
 
 #include "gatt_counter.h"
 #include "btstack.h"
 #include "ble/gatt-service/battery_service_server.h"
 
+#include "temp_sense.h"
+
+
 #define HEARTBEAT_PERIOD_MS 1000
+
+#define TEMP_TASK_PRIORITY (tskIDLE_PRIORITY + 3UL)
 
 /* @section Main Application Setup
  *
@@ -71,6 +79,11 @@
  */
 
 /* LISTING_START(MainConfiguration): Init L2CAP SM ATT Server and start heartbeat timer */
+
+static SemaphoreHandle_t temp;
+static float reported_temp;
+static TaskHandle_t temp_task;
+
 static int  le_notification_enabled;
 static btstack_timer_source_t heartbeat;
 static btstack_packet_callback_registration_t hci_event_callback_registration;
@@ -89,7 +102,7 @@ const uint8_t adv_data[] = {
     // Flags general discoverable
     0x02, BLUETOOTH_DATA_TYPE_FLAGS, APP_AD_FLAGS,
     // Name
-    11, BLUETOOTH_DATA_TYPE_COMPLETE_LOCAL_NAME, 'A', 's', 'h', 't', 'o', 'n', ' ', 'B', 'L', 'E',
+    11, BLUETOOTH_DATA_TYPE_COMPLETE_LOCAL_NAME, 'L', 'u', 'n', 'd', 'e', ' ', 'B', 'L',
     // Incomplete List of 16-bit Service Class UUIDs -- FF10 - only valid for testing!
     0x03, BLUETOOTH_DATA_TYPE_INCOMPLETE_LIST_OF_16_BIT_SERVICE_CLASS_UUIDS, 0x10, 0xff,
 };
@@ -221,9 +234,30 @@ static uint16_t att_read_callback(hci_con_handle_t connection_handle, uint16_t a
     if (att_handle == ATT_CHARACTERISTIC_0000FF11_0000_1000_8000_00805F9B34FB_01_VALUE_HANDLE){
         return att_read_callback_handle_blob((const uint8_t *)counter_string, counter_string_len, offset, buffer, buffer_size);
     }
+    else if (att_handle == ATT_CHARACTERISTIC_ORG_BLUETOOTH_CHARACTERISTIC_TEMPERATURE_01_VALUE_HANDLE){
+        uint16_t data = 0;
+        if (xSemaphoreTake(temp, 10)) {
+            printf("Measured temperature: %0.2f\n", reported_temp);
+            data = (uint16_t)(reported_temp*100);
+            xSemaphoreGive(temp);
+        }
+        
+        return att_read_callback_handle_little_endian_16(data, offset, buffer, buffer_size);
+    }
     return 0;
 }
 /* LISTING_END */
+
+static void temperature_task(__unused void *args)
+{
+    while (1) {
+        if (xSemaphoreTake(temp, 10)) {
+            reported_temp = temperature_poll();
+            xSemaphoreGive(temp);
+            }
+            vTaskDelay(200);
+    }
+}
 
 
 /*
@@ -259,6 +293,10 @@ int btstack_main(void);
 int btstack_main(void)
 {
     le_counter_setup();
+    temperature_setup();
+    temp = xSemaphoreCreateMutex();
+    xSemaphoreGive(temp);
+    xTaskCreate(temperature_task, "temp_thread", 1024, NULL, TEMP_TASK_PRIORITY, &temp_task);
 
     // turn on!
 	hci_power_control(HCI_POWER_ON);
